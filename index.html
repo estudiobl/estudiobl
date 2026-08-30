@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estudio BL | Asesoría Impositiva y Financiera</title>
+
+    <meta name="description" content="Estudio BL - Asesoría impositiva y financiera para emprendedores, profesionales y empresas.">
+
+    <style>
+
+        /* =========================
+           CONFIGURACIÓN GENERAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #242024;
+            background: #fffafa;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* =========================
+           COLORES
+        ========================= */
+
+        :root {
+            --rosa: #d98fa9;
+            --rosa-claro: #f8e9ee;
+            --rosa-muy-claro: #fff6f8;
+            --rosa-oscuro: #b96886;
+            --negro: #242024;
+            --gris: #666;
+            --blanco: #ffffff;
+        }
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border-radius: 30px;
+            background: var(--rosa);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+            transition: 0.3s;
+            border: 2px solid var(--rosa);
+        }
+
+        .btn:hover {
+            background: var(--rosa-oscuro);
+            border-color: var(--rosa-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--rosa-oscuro);
+        }
+
+        .btn-outline:hover {
+            color: white;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            background: rgba(255,255,255,0.96);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #f0dce3;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--rosa-oscuro);
+        }
+
+        .menu {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .menu a {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .menu a:hover {
+            color: var(--rosa-oscuro);
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #fffafa, #f8e9ee);
+            padding: 70px 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--rosa-oscuro);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .hero-text {
+            font-size: 18px;
+            color: #555;
+            max-width: 680px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-photo {
+            text-align: center;
+        }
+
+        .hero-photo img {
+            width: 340px;
+            height: 430px;
+            object-fit: cover;
+            border-radius: 170px 170px 20px 20px;
+            box-shadow: 0 20px 50px rgba(120, 70, 90, 0.18);
+        }
+
+        /* =========================
+           SECCIONES
+        ========================= */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--gris);
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* =========================
+           ETAPAS DEL NEGOCIO
+        ========================= */
+
+        .stages {
+            background: white;
+        }
+
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .stage-card {
+            background: var(--rosa-muy-claro);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #f1dce3;
+            transition: 0.3s;
+        }
+
+        .stage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(120, 70, 90, 0.10);
+        }
+
+        .stage-number {
+            color: var(--rosa-oscuro);
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stage-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .stage-card p {
+            color: var(--gris);
+        }
+
+        /* =========================
+           SERVICIOS
+        ========================= */
+
+        .services {
+            background: #fffafa;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #f0dce3;
+            box-shadow: 0 10px 30px rgba(100,50,70,0.04);
+        }
+
+        .service-card h3 {
+            font-size: 25px;
+            color: var(--rosa-oscuro);
+            margin-bottom: 20px;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card li {
+            margin-bottom: 18px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--rosa-oscuro);
+            font-weight: bold;
+        }
+
+        .service-card li strong {
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        /* =========================
+           BLOQUES FINANCIEROS
+        ========================= */
+
+        .financial {
+            background: var(--rosa-claro);
+        }
+
+        .financial-intro {
+            text-align: center;
+            max-width: 750px;
+            margin: -25px auto 45px;
+            color: #555;
+            font-size: 17px;
+        }
+
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .financial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .financial-card h3 {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .financial-card .intro {
+            color: var(--gris);
+            margin-bottom: 20px;
+        }
+
+        .financial-card ul {
+            list-style: none;
+        }
+
+        .financial-card li {
+            margin: 12px 0;
+            padding-left: 22px;
+            position: relative;
+        }
+
+        .financial-card li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--rosa-oscuro);
+            font-size: 20px;
+        }
+
+        /* =========================
+           DIAGNÓSTICO
+        ========================= */
+
+        .diagnostic {
+            background: #242024;
+            color: white;
+            text-align: center;
+        }
+
+        .diagnostic h2 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .diagnostic p {
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #ddd;
+            font-size: 17px;
+        }
+
+        /* =========================
+           SOBRE ESTUDIO BL
+        ========================= */
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-photo img {
+            width: 100%;
+            max-width: 400px;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .about-text h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .about-text h3 {
+            color: var(--rosa-oscuro);
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        /* =========================
+           CONTACTO
+        ========================= */
+
+        .contact {
+            background: var(--rosa-claro);
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .contact p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           RESEÑAS
+        ========================= */
+
+        .reviews {
+            background: white;
+            text-align: center;
+        }
+
+        .reviews h2 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .reviews p {
+            color: var(--gris);
+            margin-bottom: 30px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #242024;
+            color: white;
+            text-align: center;
+            padding: 35px 0;
+        }
+
+        footer .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        footer .footer-logo span {
+            color: var(--rosa);
+        }
+
+        footer p {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        /* =========================
+           RESPONSIVE CELULAR
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .menu {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 70px 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-text {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-photo {
+                order: -1;
+            }
+
+            .hero-photo img {
+                width: 250px;
+                height: 320px;
+            }
+
+            .stage-grid,
+            .service-grid,
+            .financial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .about-photo img {
+                height: 400px;
+            }
+
+            .section-title h2,
+            .about-text h2,
+            .diagnostic h2,
+            .contact h2 {
+                font-size: 32px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     MENÚ
+========================= -->
+
+<nav>
+
+    <div class="container nav-content">
+
+        <div class="logo">
+            Estudio <span>BL</span>
+        </div>
+
+        <div class="menu">
+
+            <a href="#servicios">Servicios</a>
+
+            <a href="#finanzas">Finanzas</a>
+
+            <a href="#sobre-estudio">Sobre Estudio BL</a>
+
+            <a href="#contacto">Contacto</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     PORTADA
+========================= -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+        <div>
+
+            <div class="hero-subtitle">
+                BELÉN LORENZO | CONTADORA PÚBLICA
+            </div>
+
+            <h1>
+                Estudio <span>BL</span>
+            </h1>
+
+            <p class="hero-text">
+
+                <strong>
+                    Asesoría impositiva y financiera para transformar tu idea en un negocio rentable, desarrollar su estructura desde cero o potenciar su crecimiento y rentabilidad.
+                </strong>
+
+            </p>
+
+            <p class="hero-text">
+
+                Acompañamiento estratégico para emprendedores,
+                profesionales y empresas que buscan tomar mejores
+                decisiones y hacer crecer su negocio.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#servicios" class="btn">
+                    CONOCÉ NUESTROS SERVICIOS
+                </a>
+
+                <a href="#contacto" class="btn btn-outline">
+                    QUIERO ASESORAMIENTO
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-photo">
+
+            <!-- CAMBIÁ EL NOMBRE DE ESTA FOTO SI ES NECESARIO -->
+
+            <img
+                src="foto-belen.jpg"
+                alt="Belén Lorenzo - Estudio BL"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ETAPAS
+========================= -->
+
+<section class="stages">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                ¿En qué etapa está tu negocio?
+            </h2>
+
+            <p>
+                Te acompaño con una mirada integral para que puedas
+                tomar decisiones con mayor claridad y planificación.
+            </p>
+
+        </div>
+
+
+        <div class="stage-grid">
+
+
+            <div class="stage-card">
+
+                <div class="stage-number">
+                    01
+                </div>
+
+                <h3>
+                    Tengo una idea
+                </h3>
+
+                <p>
+                    Analizamos si tu proyecto es viable y rentable
+                    antes de invertir tiempo y recursos.
+                </p>
+
+            </div>
+
+
+            <div class="stage-card">
+
+                <div class="stage-number">
+                    02
+                </div>
+
+                <h3>
+                    Ya empecé
+                </h3>
+
+                <p>
+                    Ordenamos tus números, estructura impositiva
+                    y finanzas para que tengas claridad sobre tu negocio.
+                </p>
+
+            </div>
+
+
+            <div class="stage-card">
+
+                <div class="stage-number">
+                    03
+                </div>
+
+                <h3>
+                    Quiero crecer
+                </h3>
+
+                <p>
+                    Detectamos oportunidades para mejorar la
+                    rentabilidad y potenciar el crecimiento de tu negocio.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     SERVICIOS
+========================= -->
+
+<section class="services" id="servicios">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Nuestros servicios
+            </h2>
+
+            <p>
+                Asesoría profesional para que tus números estén
+                ordenados y se conviertan en una herramienta para decidir.
+            </p>
+
+        </div>
+
+
+        <div class="service-grid">
+
+
+            <!-- GESTIÓN CONTABLE -->
+
+            <div class="service-card">
+
+                <h3>
+                    Gestión Contable e Impositiva
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <strong>
+                            MONOTRIBUTISTAS Y RESPONSABLES INSCRIPTOS
+                        </strong>
+
+                        Control mensual y asesoramiento continuo de tu
+                        situación impositiva según tu categoría o régimen.
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            LIQUIDACIONES IMPOSITIVAS
+                        </strong>
+
+                        Liquidación y control de impuestos mensuales
+                        y anuales en cumplimiento con los plazos vigentes.
+
+                    </li>
+
+
+                    <li>
+
+                        <strong>
+                            S.A. | S.R.L. | S.A.S.
+                        </strong>
+
+                        Inscripciones, altas impositivas en los organismos
+                        correspondientes, control mensual y asesoramiento
+                        permanente.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- GESTIÓN FINANCIERA -->
+
+            <div class="service-card">
+
+                <h3>
+                    Gestión Financiera
+                </h3>
+
+                <p style="margin-bottom:20px;color:#666;">
+
+                    Enfoque estratégico del negocio con análisis de
+                    costos, rentabilidad y proyección financiera para
+                    lograr un crecimiento sostenible.
+
+                </p>
+
+
+                <ul>
+
+                    <li>
+                        Análisis de costos
+                    </li>
+
+                    <li>
+                        Análisis de rentabilidad
+                    </li>
+
+                    <li>
+                        Proyección financiera
+                    </li>
+
+                    <li>
+                        Planificación y presupuesto
+                    </li>
+
+                    <li>
+                        Flujo de fondos
+                    </li>
+
+                    <li>
+                        Toma de decisiones
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FINANZAS
+========================= -->
+
+<section class="financial" id="finanzas">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>
+                Gestión financiera estratégica
+            </h2>
+
+        </div>
+
+        <p class="financial-intro">
+
+            No se trata solamente de vender más.
+            Se trata de entender tus números, conocer tu rentabilidad
+            y tomar decisiones que permitan que tu negocio crezca.
+
+        </p>
+
+
+        <div class="financial-grid">
+
+
+            <!-- IDEA DE NEGOCIO -->
+
+            <div class="financial-card">
+
+                <h3>
+                    ¿Tenés una idea de negocio?
+                </h3>
+
+                <p class="intro">
+
+                    Te ayudo a analizar si es rentable y cómo
+                    estructurarlo desde cero.
+
+                </p>
+
+
+                <ul>
+
+                    <li>
+                        Analizo costos, ingresos y ganancias
+                    </li>
+
+                    <li>
+                        Calculo márgenes y rentabilidad
+                    </li>
+
+                    <li>
+                        Evalúo la viabilidad financiera
+                    </li>
+
+                    <li>
+                        Proyecto escenarios y punto de equilibrio
+                    </li>
+
+                    <li>
+                        Diseño un plan financiero claro para que sea rentable
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            <!-- NEGOCIO EXISTENTE -->
+
+            <div class="financial-card">
+
+                <h3>
+                    ¿Ya empezaste un negocio y no escala como esperás?
+                </h3>
+
+                <p class="intro">
+
+                    Analizo tu negocio para detectar qué está
+                    frenando su crecimiento y rentabilidad.
+
+                </p>
+
+
+                <ul>
+
+                    <li>
+                        Analizo costos y estructura de gastos
+                    </li>
+
+                    <li>
+                        Detecto fugas de rentabilidad
+                    </li>
+
+                    <li>
+                        Evalúo precios, márgenes y ganancias
+                    </li>
+
+                    <li>
+                        Identifico cuellos de botella
+                    </li>
+
+                    <li>
+                        Diseño estrategias para mejorar y escalar tu negocio
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DIAGNÓSTICO
+========================= -->
+
+<section class="diagnostic">
+
+    <div class="container">
+
+        <h2>
+            ¿Querés saber dónde estás perdiendo rentabilidad?
+        </h2>
+
+        <p>
+
+            Completá este formulario y te voy a mostrar
+            oportunidades concretas para mejorar la rentabilidad
+            de tu negocio.
+
+            <br><br>
+
+            En menos de 24 hs recibís un diagnóstico inicial.
+
+        </p>
+
+
+        <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfWHtmQEmMzChvmADhzBz250lkO1Vac2HLYEi6f_Jg6ZLRrhw/viewform?usp=header"
+            target="_blank"
+            class="btn"
+        >
+
+            DIAGNÓSTICO DE RENTABILIDAD
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     SOBRE ESTUDIO BL
+========================= -->
+
+<section class="about" id="sobre-estudio">
+
+    <div class="container about-content">
+
+
+        <div class="about-photo">
+
+            <!-- MISMA FOTO -->
+            <img
+                src="foto-belen.jpg"
+                alt="Belén Lorenzo - Estudio BL"
+            >
+
+        </div>
+
+
+        <div class="about-text">
+
+            <h2>
+                Sobre Estudio BL
+            </h2>
+
+            <h3>
+                Impulso negocios con estrategia,
+                claridad y visión financiera.
+            </h3>
+
+
+            <p>
+
+                En <strong>Estudio BL</strong> acompaño a
+                emprendedores, profesionales y empresas en cada
+                etapa de su negocio, brindando asesoría impositiva
+                y financiera para tomar decisiones eficientes y
+                construir negocios rentables y sostenibles.
+
+            </p>
+
+
+            <p>
+
+                Te acompaño a evaluar nuevas ideas, ordenar y
+                optimizar tu estructura, planificar tus finanzas
+                y detectar oportunidades de crecimiento, con una
+                mirada integral que combina estrategia y gestión.
+
+            </p>
+
+
+            <p>
+
+                El objetivo es que tengas claridad sobre el rumbo
+                de tu negocio y puedas crecer con planificación.
+
+            </p>
+
+
+            <p>
+
+                Además, comparto contenido práctico y novedades
+                para que tengas más información a la hora de
+                gestionar y tomar decisiones.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     CONTACTO
+========================= -->
+
+<section class="contact" id="contacto">
+
+    <div class="container">
+
+        <h2>
+            Conversemos de tu negocio
+        </h2>
+
+        <p>
+
+            Si tenés una idea, ya empezaste o querés llevar
+            tu negocio al próximo nivel, podemos trabajar juntos.
+
+        </p>
+
+
+        <div class="contact-buttons">
+
+
+            <!-- WHATSAPP -->
+
+            <a
+                href="https://wa.me/5491170656702"
+                target="_blank"
+                class="btn"
+            >
+
+                WHATSAPP
+
+            </a>
+
+
+            <!-- EMAIL -->
+
+            <a
+                href="mailto:estudiobl.contable@gmail.com"
+                class="btn btn-outline"
+            >
+
+                EMAIL
+
+            </a>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     RESEÑAS
+========================= -->
+
+<section class="reviews">
+
+    <div class="container">
+
+        <h2>
+            ¿Trabajaste conmigo?
+        </h2>
+
+        <p>
+
+            Tu experiencia puede ayudar a otras personas
+            a conocer Estudio BL.
+
+        </p>
+
+
+        <a
+            href="https://www.google.com.ar/search?sca_esv=045687153d63a74d&sxsrf=ANbL-n6SgqhJm2OPssvDy52dXOTFyw7L_Q:1781461481983&kgmid=/g/11zfs8nr02&q=Estudio+BL+%7C+Asesor%C3%ADa+Impositiva+y+Financiera&shem=epsd1,rimspwouoe&shndl=30&source=sh/x/loc/act/m1/2&kgs=a4639696f5a92c28&utm_source=epsd1,rimspwouoe,sh/x/loc/act/m1/2"
+            target="_blank"
+            class="btn"
+        >
+
+            DEJÁ TU RESEÑA
+
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-logo">
+            Estudio <span>BL</span>
+        </div>
+
+        <p>
+            Belén Lorenzo | Contadora Pública
+        </p>
+
+        <p>
+            Matriculada en el Consejo Profesional de Ciencias
+            Económicas de la Ciudad Autónoma de Buenos Aires
+        </p>
+
+        <p style="margin-top:15px;">
+            © 2026 Estudio BL. Todos los derechos reservados.
+        </p>
+
+    </div>
+
+</footer>
+
+
+</body>
+</html>
